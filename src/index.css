@@ -1,5 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Mona Sans", sans-serif;
+}
 
 :root {
   --gradient: radial-gradient(circle, #e5e5e5 0%, #fff 100%);
@@ -200,6 +205,83 @@ section {
         @apply text-lg md:text-xl lg:text-2xl font-semibold mt-5;
       }
     }
+  }
+
+  .showcase-wall {
+    grid-auto-rows: auto;
+    grid-auto-flow: dense;
+  }
+
+  .showcase-wall .wall-img {
+    will-change: transform;
+  }
+
+  .wall-masonry-col {
+    background-clip: padding-box;
+  }
+
+  .wall-tile img {
+    display: block;
+    will-change: transform;
+  }
+
+  .wall-tile:focus-visible .pointer-events-none,
+  .wall-tile:focus .pointer-events-none {
+    opacity: 1;
+  }
+
+  .showcase-track {
+    @apply snap-x snap-mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-padding-left: 0.5rem;
+  }
+
+  .showcase-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .showcase-track:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+    border-radius: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-wall .wall-img,
+    .showcase-wall article {
+      transition: none !important;
+    }
+  }
+
+  .scroll-cue-dot {
+    animation: scroll-cue-drop 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes scroll-cue-drop {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue-dot {
+      animation: none;
+    }
+  }
+
+  ::selection {
+    background: white;
+    color: black;
   }
 
   .cta-wrapper {
