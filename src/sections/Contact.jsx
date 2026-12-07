@@ -74,7 +74,7 @@ const Contact = () => {
           </a>{" "}
           ·{" "}
           <a
-            href="https://x.com/kenmentorc97179"
+            href="https://x.com/mentorchibuzo"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-white"

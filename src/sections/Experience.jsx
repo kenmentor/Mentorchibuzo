@@ -8,11 +8,16 @@ import GlowCard from "../components/GlowCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const yearOf = (date) => {
+  const m = date.match(/\d{4}/);
+  return m ? m[0] : "";
+};
+
 const Experience = () => {
   useGSAP(() => {
     // Loop through each timeline card and animate them in
     // as the user scrolls to each card
-    gsap.utils.toArray(".timeline-card").forEach((card) => {
+    gsap.utils.toArray("#experience .timeline-card").forEach((card) => {
       // Animate the card coming in from the left
       // and fade in
       gsap.from(card, {
@@ -36,35 +41,42 @@ const Experience = () => {
       });
     });
 
-    // Animate the timeline height as the user scrolls
-    // from the top of the timeline to 70% down the screen
-    // The timeline height should scale down from 1 to 0
-    // as the user scrolls up the screen
-    gsap.to(".timeline", {
-      // Set the origin of the animation to the bottom of the timeline
-      transformOrigin: "bottom bottom",
-      // Animate the timeline height over 1 second
-      ease: "power1.inOut",
-      // Trigger the animation when the timeline is at the top of the screen
-      // and end it when the timeline is at 70% down the screen
-      scrollTrigger: {
-        trigger: ".timeline",
-        start: "top center",
-        end: "70% center",
-        // Update the animation as the user scrolls
-        onUpdate: (self) => {
-          // Scale the timeline height as the user scrolls
-          // from 1 to 0 as the user scrolls up the screen
-          gsap.to(".timeline", {
-            scaleY: 1 - self.progress,
-          });
-        },
-      },
+    // Each card's line retracts on its own when the card arrives — one
+    // fixed-time tween per card, so motion runs the full length of the
+    // section instead of finishing on the first card. (The old code drove
+    // every bar from a single trigger on the first card, which is why the
+    // line animation died partway down and the rest scrolled silently.)
+    gsap.utils.toArray("#experience .timeline-wrapper").forEach((wrapper) => {
+      const bar = wrapper.querySelector(".timeline");
+      if (!bar) return;
+      gsap.fromTo(
+        bar,
+        { scaleY: 1 },
+        {
+          scaleY: 0,
+          transformOrigin: "bottom",
+          duration: 1.2,
+          ease: "power1.inOut",
+          scrollTrigger: {
+            trigger: wrapper,
+            start: "top 75%",
+            once: true,
+          },
+        }
+      );
     });
+
+    // Mobile loads images/fonts late, shifting the layout after triggers are
+    // measured — re-measure so cards can't get stuck hidden.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    if (document.fonts?.ready) document.fonts.ready.then(refresh);
+    const t1 = window.setTimeout(refresh, 1500);
+    const t2 = window.setTimeout(refresh, 4000);
 
     // Loop through each expText element and animate them in
     // as the user scrolls to each text element
-    gsap.utils.toArray(".expText").forEach((text) => {
+    gsap.utils.toArray("#experience .expText").forEach((text) => {
       // Animate the text opacity from 0 to 1
       // and move it from the left to its final position
       // over 1 second with a power2 ease-in-out curve
@@ -87,6 +99,12 @@ const Experience = () => {
         },
       });
     }, "<"); // position parameter - insert at the start of the animation
+
+    return () => {
+      window.removeEventListener("load", refresh);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, []);
 
   return (
@@ -101,10 +119,10 @@ const Experience = () => {
         />
         <div className="mt-32 relative">
           <div className="relative z-50 xl:space-y-32 space-y-10">
-            {expCards.map((card) => (
+            {expCards.map((card, i) => (
               <div key={card.title} className="exp-card-wrapper">
                 <div className="xl:w-2/6">
-                  <GlowCard card={card}>
+                  <GlowCard card={card} index={i}>
                     <div>
                       <img src={card.imgPath} alt="exp-img" />
                     </div>
@@ -118,7 +136,9 @@ const Experience = () => {
                     </div>
                     <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
                       <div className="timeline-logo">
-                        <img src={card.logoPath} alt="logo" />
+                        <span className="text-[10px] md:text-xl font-extrabold tracking-wider text-white">
+                          {yearOf(card.date)}
+                        </span>
                       </div>
                       <div>
                         <h1 className="font-semibold text-3xl">{card.title}</h1>

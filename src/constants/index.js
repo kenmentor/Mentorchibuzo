@@ -15,6 +15,10 @@ const navLinks = [
     name: "Testimonials",
     link: "#testimonials",
   },
+  {
+    name: "Blog",
+    link: "/blog",
+  },
 ];
 
 const words = [
@@ -103,8 +107,8 @@ const techStackImgs = [
     imgPath: "/images/logos/node.png",
   },
   {
-    name: "Three.js Developer",
-    imgPath: "/images/logos/three.png",
+    name: "PyTorch Developer",
+    imgPath: "/images/logos/pytorch.svg",
   },
   {
     name: "Git & Full-Stack Workflow",
@@ -132,9 +136,9 @@ const techStackIcons = [
     rotation: [0, -Math.PI / 2, 0],
   },
   {
-    name: "Three.js Developer",
-    modelPath: "/models/three.js-transformed.glb",
-    scale: 0.05,
+    name: "PyTorch Developer",
+    custom: "pytorch",
+    scale: 1,
     rotation: [0, 0, 0],
   },
   {
@@ -146,6 +150,32 @@ const techStackIcons = [
 ];
 
 const expCards = [
+  {
+    review:
+      "Placeholder for what's next — senior full-stack and AI product work, hardware dashboards and realtime systems.",
+    imgPath: "/images/exp1.png",
+    logoPath: "/images/logo1.png",
+    title: "Next Chapter — Open for 2026 (Placeholder)",
+    date: "January 2026 - Upcoming",
+    responsibilities: [
+      "Placeholder: senior full-stack / AI roles and ambitious client builds.",
+      "Placeholder: realtime systems — translation, voice and edge dashboards.",
+      "Placeholder: open to collaborations shipping in 2026.",
+    ],
+  },
+  {
+    review:
+      "Placeholder for 2025 — deepening the hardware wall: sensor fleets, board visualizers and 3D showcase kits.",
+    imgPath: "/images/exp2.png",
+    logoPath: "/images/logo2.png",
+    title: "Hardware & 3D Season (Placeholder)",
+    date: "June 2025 - December 2025",
+    responsibilities: [
+      "Placeholder: edge sensor dashboards with live telemetry.",
+      "Placeholder: interactive board explorer and robotic arm console.",
+      "Placeholder: reusable 3D portfolio engine for client sites.",
+    ],
+  },
   {
     review:
       "Mentor built Apex from the ground up into an education platform serving thousands of learners daily. His full-stack ownership — from Next.js frontend to Node.js APIs — was invaluable.",
@@ -261,7 +291,7 @@ const socialImgs = [
   {
     name: "x",
     imgPath: "/images/x.png",
-    url: "https://x.com/kenmentorc97179",
+      url: "https://x.com/mentorchibuzo",
   },
   {
     name: "linkedin",

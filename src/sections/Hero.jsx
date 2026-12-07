@@ -240,7 +240,7 @@ const Hero = () => {
     >
       {/* faint portrait behind the mat — sits right, swap with your own photo anytime */}
       <img
-        src="/images/hero-portrait.jpg"
+        src="/images/hero-portrait.png"
         alt=""
         aria-hidden
         className="pointer-events-none absolute bottom-[-2%] left-1/2 top-auto h-[62vh] w-auto -translate-x-1/2 object-contain md:bottom-auto md:left-[72%] md:top-1/2 md:h-[84vh] md:-translate-y-1/2"
@@ -266,7 +266,7 @@ const Hero = () => {
         }}
       >
         <img
-          src="/images/hero-portrait.jpg"
+          src="/images/hero-portrait.png"
           alt=""
           className="absolute bottom-[-2%] left-1/2 top-auto h-[62vh] w-auto -translate-x-1/2 object-contain md:bottom-auto md:left-[72%] md:top-1/2 md:h-[84vh] md:-translate-y-1/2"
           style={{
