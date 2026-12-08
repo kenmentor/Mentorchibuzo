@@ -230,6 +230,39 @@ section {
     opacity: 1;
   }
 
+  /* Metallic silver selection ring: gradient border + soft glow.
+     Apply to any rounded element; the ring follows its border-radius. */
+  .silver-ring {
+    position: relative;
+  }
+
+  .silver-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #cbd5e1 22%,
+      #64748b 40%,
+      #f1f5f9 55%,
+      #94a3b8 72%,
+      #ffffff 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(226, 232, 240, 0.35));
+  }
+
   .showcase-track {
     @apply snap-x snap-mandatory;
     scrollbar-width: none;

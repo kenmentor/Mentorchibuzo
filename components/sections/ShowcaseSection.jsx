@@ -15,6 +15,7 @@ const breakpointCols = {
 const AppShowcase = ({ items }) => {
   const sectionRef = useRef(null);
   const [activeFilter, setActiveFilter] = useState("All");
+  const [selected, setSelected] = useState(null);
   const pieces = items && items.length ? items : DEFAULT_PROJECTS;
 
   const filtered = useMemo(
@@ -65,10 +66,13 @@ const AppShowcase = ({ items }) => {
                 key={f}
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveFilter(f)}
+                onClick={() => {
+                  setActiveFilter(f);
+                  setSelected(null);
+                }}
                 className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-base ${
                   isActive
-                    ? "bg-white text-black"
+                    ? "bg-white text-black silver-ring"
                     : "border border-black-50 bg-black-100 text-white-50 hover:bg-black-200 hover:text-white"
                 }`}
               >
@@ -90,12 +94,16 @@ const AppShowcase = ({ items }) => {
           className="wall-masonry mt-8 flex gap-4 md:gap-5"
           columnClassName="wall-masonry-col"
         >
-          {filtered.map((p) => (
+          {filtered.map((p) => {
+            const isSelected = selected === p.id;
+            return (
             <button
               key={p.id}
               data-wall-img
               aria-label={`${p.title} — ${p.detail}`}
-              className="wall-tile group relative mb-4 md:mb-5 block w-full overflow-hidden rounded-2xl bg-black-100 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              aria-pressed={isSelected}
+              onClick={() => setSelected(isSelected ? null : p.id)}
+              className="wall-tile silver-ring group relative mb-4 md:mb-5 block w-full overflow-hidden rounded-2xl bg-black-100 text-left cursor-pointer transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <img
                 src={p.src}
@@ -106,9 +114,9 @@ const AppShowcase = ({ items }) => {
                 style={{ aspectRatio: `600 / ${p.h}` }}
                 className="w-full h-auto object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05]"
               />
-              {/* text only on hover / focus */}
-              <span className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/25 to-transparent p-5 opacity-0 transition-opacity duration-400 group-hover:opacity-100 group-focus-visible:opacity-100 focus:opacity-100">
-                <span className="translate-y-3 transition-transform duration-400 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+              {/* text on hover / focus / selected */}
+              <span className={`pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/25 to-transparent p-5 transition-opacity duration-400 group-hover:opacity-100 group-focus-visible:opacity-100 focus:opacity-100 ${isSelected ? "opacity-100" : "opacity-0"}`}>
+                <span className={`translate-y-3 transition-transform duration-400 group-hover:translate-y-0 group-focus-visible:translate-y-0 ${isSelected ? "translate-y-0" : ""}`}>
                   <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white backdrop-blur-sm">
                     {p.category}
                   </span>
@@ -121,7 +129,8 @@ const AppShowcase = ({ items }) => {
                 </span>
               </span>
             </button>
-          ))}
+            );
+          })}
         </Masonry>
       </div>
     </section>
