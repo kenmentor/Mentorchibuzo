@@ -241,15 +241,15 @@ section {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
+    padding: 1.5px;
     background: linear-gradient(
       135deg,
-      #ffffff 0%,
-      #cbd5e1 22%,
-      #64748b 40%,
-      #f1f5f9 55%,
-      #94a3b8 72%,
-      #ffffff 100%
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(203, 213, 225, 0.3) 22%,
+      rgba(100, 116, 139, 0.4) 40%,
+      rgba(241, 245, 249, 0.45) 55%,
+      rgba(148, 163, 184, 0.32) 72%,
+      rgba(255, 255, 255, 0.55) 100%
     );
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
@@ -260,7 +260,7 @@ section {
       linear-gradient(#fff 0 0);
     mask-composite: exclude;
     pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(226, 232, 240, 0.35));
+    filter: drop-shadow(0 0 6px rgba(226, 232, 240, 0.18));
   }
 
   .showcase-track {
