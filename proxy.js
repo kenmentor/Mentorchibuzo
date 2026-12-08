@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 const COOKIE = "mc_admin";
+// Deployment trigger: no functional change (redeploy check).
 
 const base64UrlToBytes = (str) => {
   let base64 = str.replace(/-/g, "+").replace(/_/g, "/");
