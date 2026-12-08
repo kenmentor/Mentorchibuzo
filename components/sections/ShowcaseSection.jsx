@@ -49,10 +49,6 @@ const AppShowcase = ({ items }) => {
   return (
     <section id="work" ref={sectionRef} className="app-showcase">
       <div className="w-full max-w-[1400px]">
-       
-
-       
-
         <div
           role="tablist"
           aria-label="Filter wall by category"
@@ -107,6 +103,7 @@ const AppShowcase = ({ items }) => {
                 loading="lazy"
                 width={600}
                 height={p.h}
+                style={{ aspectRatio: `600 / ${p.h}` }}
                 className="w-full h-auto object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-focus-visible:scale-[1.05]"
               />
               {/* text only on hover / focus */}
