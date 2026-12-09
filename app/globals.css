@@ -684,6 +684,22 @@ section {
   overflow: hidden;
   animation: marquee 60s linear infinite;
 }
+/* Seamless loop: two identical halves, each ending with the same
+   trailing space as the gaps inside, so -50% lands exactly. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: marquee-seamless 60s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
 .marquee-item {
   float: left;
 }
@@ -693,6 +709,14 @@ section {
   }
   100% {
     left: -100%;
+  }
+}
+@keyframes marquee-seamless {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 /* marquee end */

@@ -14,13 +14,17 @@ const LogoShowcase = () => (
     <div className="gradient-edge" />
 
     <div className="marquee h-52">
-      <div className="marquee-box md:gap-12 gap-5">
-        {logoIconsList.map((icon, index) => (
-          <LogoIcon key={index} icon={icon} />
-        ))}
-
-        {logoIconsList.map((icon, index) => (
-          <LogoIcon key={index} icon={icon} />
+      <div className="marquee-track">
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            aria-hidden={copy === 1}
+            className="flex shrink-0 items-center gap-5 pr-5 md:gap-12 md:pr-12"
+          >
+            {logoIconsList.map((icon, index) => (
+              <LogoIcon key={index} icon={icon} />
+            ))}
+          </div>
         ))}
       </div>
     </div>
