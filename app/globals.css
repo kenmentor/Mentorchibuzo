@@ -506,6 +506,13 @@ section {
     @apply md:w-40 w-32;
   }
 
+  .marquee-item img {
+    height: 2.75rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
   .timeline-wrapper {
     @apply absolute top-0 xl:left-[35.5vw] md:left-10 left-5 h-full flex justify-center;
   }
