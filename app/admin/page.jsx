@@ -434,7 +434,7 @@ const AdminPage = () => {
               ))}
             </div>
             {(sections[activeSection] || []).length === 0 && (
-              <p className="py-10 text-center text-white-50">Empty — add items or seed.</p>
+              <p className="py-10 text-center text-white-50">Empty. Add items or seed.</p>
             )}
           </div>
         )}
@@ -477,7 +477,7 @@ const AdminPage = () => {
                         </div>
                       ))}
                       {stats.topPages.length === 0 && (
-                        <p className="text-sm text-white-50">No visits recorded yet — browse the site and they appear here.</p>
+                        <p className="text-sm text-white-50">No visits recorded yet. Browse the site and they appear here.</p>
                       )}
                     </div>
                   </div>

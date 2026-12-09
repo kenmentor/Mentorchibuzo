@@ -6,19 +6,19 @@ import AdminShortcut from "../components/AdminShortcut";
 import { getSection } from "../lib/site";
 
 export const metadata = {
-  title: "Mentor Chibuzo — Full-Stack Developer Portfolio",
+  title: "Mentor Chibuzo: Full-Stack Developer Portfolio",
   description:
-    "Mentor Chibuzo — Full-Stack Developer building AI products, hardware dashboards, and frontend experiences. Projects, experience, and blog.",
+    "Mentor Chibuzo: Full-Stack Developer building AI products, hardware dashboards, and frontend experiences. Projects, experience, and blog.",
   openGraph: {
-    title: "Mentor Chibuzo — Full-Stack Developer Portfolio",
+    title: "Mentor Chibuzo: Full-Stack Developer Portfolio",
     description:
-      "AI products, hardware dashboards, and frontend experiences — plus a blog on shipping them.",
+      "AI products, hardware dashboards, and frontend experiences, plus a blog on shipping them.",
     type: "website",
     images: ["/images/hero-portrait.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mentor Chibuzo — Full-Stack Developer Portfolio",
+    title: "Mentor Chibuzo: Full-Stack Developer Portfolio",
     description:
       "AI products, hardware dashboards, and frontend experiences.",
   },

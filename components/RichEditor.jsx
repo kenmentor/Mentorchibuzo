@@ -50,7 +50,7 @@ const RichEditor = ({ initial, onChange }) => {
       const url = await uploadImage(file);
       insertImage(url);
     } catch (err) {
-      setUploadError("Upload failed — is Cloudinary configured on the server?");
+      setUploadError("Upload failed. Is Cloudinary configured on the server?");
     } finally {
       setUploading(false);
     }

@@ -105,7 +105,7 @@ const BlogEditor = ({ slug }) => {
       const data = await res.json();
       setCover(data.url);
     } catch {
-      setCoverError("Upload failed — is Cloudinary configured on the server?");
+      setCoverError("Upload failed. Is Cloudinary configured on the server?");
     } finally {
       setCoverUploading(false);
     }
@@ -170,7 +170,7 @@ const BlogEditor = ({ slug }) => {
           <input
             value={excerpt}
             onChange={(e) => setExcerpt(e.target.value)}
-            placeholder="Excerpt — one or two lines"
+            placeholder="Excerpt: one or two lines"
             className={`${inputCls} sm:col-span-2`}
           />
           <input
@@ -270,7 +270,7 @@ const BlogEditor = ({ slug }) => {
             onChange={setContent}
           />
           <p className="mt-2 font-mono text-xs text-white/40">
-            What you see is what publishes — saved straight to the database.
+            What you see is what publishes, saved straight to the database.
           </p>
         </div>
 

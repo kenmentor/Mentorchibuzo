@@ -100,7 +100,7 @@ const AppShowcase = ({ items }) => {
             <button
               key={p.id}
               data-wall-img
-              aria-label={`${p.title} — ${p.detail}`}
+              aria-label={`${p.title}: ${p.detail}`}
               aria-pressed={isSelected}
               onClick={() => setSelected(isSelected ? null : p.id)}
               className="wall-tile silver-ring group relative mb-4 md:mb-5 block w-full overflow-hidden rounded-2xl bg-black-100 text-left cursor-pointer transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

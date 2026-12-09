@@ -19,10 +19,10 @@ export const generateStaticParams = async () => {
 export const generateMetadata = async ({ params }) => {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return { title: "Not found — Mentor Chibuzo" };
+  if (!post) return { title: "Not found: Mentor Chibuzo" };
   const site = process.env.NEXT_PUBLIC_SITE_URL || "";
   return {
-    title: `${post.title} — Mentor Chibuzo`,
+    title: `${post.title}: Mentor Chibuzo`,
     description: post.excerpt,
     openGraph: {
       title: post.title,

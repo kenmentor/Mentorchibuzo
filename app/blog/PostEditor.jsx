@@ -65,7 +65,7 @@ const PostEditor = ({ initial = null }) => {
       if (!data.url) throw new Error();
       setCover(data.url);
     } catch {
-      setError("Cover upload failed — is Cloudinary configured on the server?");
+      setError("Cover upload failed. Is Cloudinary configured on the server?");
     } finally {
       setUploading(false);
     }
