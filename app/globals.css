@@ -242,6 +242,21 @@ section {
     border-radius: 0.75rem;
   }
 
+  /* Small highlight grid (e.g. 2x2 thumbs) inside an experience card. */
+  .exp-img-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .exp-img-grid img {
+    display: block;
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 0.6rem;
+  }
+
   /* Metallic silver selection ring: gradient border + soft glow.
      Apply to any rounded element; the ring follows its border-radius. */
   .silver-ring {
