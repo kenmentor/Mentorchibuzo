@@ -21,14 +21,18 @@ export const generateMetadata = async ({ params }) => {
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Not found: Mentor Chibuzo" };
   const site = process.env.NEXT_PUBLIC_SITE_URL || "";
+  const url = `/blog/${post.slug}`;
   return {
     title: `${post.title}: Mentor Chibuzo`,
     description: post.excerpt,
+    alternates: { canonical: url },
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: "article",
+      url,
       publishedTime: post.date,
+      authors: ["Mentor Chibuzo"],
       tags: post.tags,
       images: post.cover ? [`${site}${post.cover}`] : [],
     },
@@ -38,7 +42,6 @@ export const generateMetadata = async ({ params }) => {
       description: post.excerpt,
       images: post.cover ? [`${site}${post.cover}`] : [],
     },
-    alternates: { canonical: `/blog/${post.slug}` },
   };
 };
 
@@ -53,8 +56,25 @@ const BlogPostPage = async ({ params }) => {
   const prev = posts[idx - 1];
   const next = posts[idx + 1];
 
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: { "@type": "Person", name: "Mentor Chibuzo", url: site },
+    ...(post.cover
+      ? { image: [`${site}${post.cover}`] }
+      : {}),
+  };
+
   return (
     <main className="px-5 pb-24 pt-32 md:px-10 md:pt-40">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <article className="mx-auto w-full max-w-[680px]">
         <Link
           href="/blog"
@@ -84,7 +104,7 @@ const BlogPostPage = async ({ params }) => {
           <figure className="mt-8 overflow-hidden rounded-2xl border border-white/10">
             <img
               src={post.cover}
-              alt=""
+              alt={post.title}
               className="aspect-[16/9] w-full object-cover"
             />
           </figure>
