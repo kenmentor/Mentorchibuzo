@@ -17,7 +17,7 @@ const Testimonials = ({ items }) => {
           {testimonials.map((testimonial, index) => (
             <GlowCard card={testimonial} key={index} index={index}>
               <div className="flex items-center gap-3">
-                <div>
+                <div className="testimonial-avatar">
                   <img src={testimonial.imgPath} alt="" />
                 </div>
                 <div>
