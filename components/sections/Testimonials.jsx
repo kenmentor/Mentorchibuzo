@@ -20,10 +20,23 @@ const Testimonials = ({ items }) => {
                 <div className="testimonial-avatar">
                   <img src={testimonial.imgPath} alt="" />
                 </div>
-                <div>
+              <div>
+                {testimonial.url ? (
+                  <a
+                    href={testimonial.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold hover:underline"
+                  >
+                    {testimonial.name}
+                  </a>
+                ) : (
                   <p className="font-bold">{testimonial.name}</p>
+                )}
+                {testimonial.mentions && (
                   <p className="text-white-50">{testimonial.mentions}</p>
-                </div>
+                )}
+              </div>
               </div>
             </GlowCard>
           ))}
