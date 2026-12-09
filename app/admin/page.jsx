@@ -159,6 +159,7 @@ const AdminPage = () => {
   const [sections, setSections] = useState({});
   const [activeSection, setActiveSection] = useState("projects");
   const [stats, setStats] = useState(null);
+  const [messages, setMessages] = useState([]);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
@@ -188,11 +189,17 @@ const AdminPage = () => {
     if (res.ok) setStats(await res.json());
   }, []);
 
+  const loadMessages = useCallback(async () => {
+    const res = await fetch("/api/contact", { cache: "no-store" });
+    if (res.ok) setMessages((await res.json()).messages || []);
+  }, []);
+
   useEffect(() => {
     loadPosts();
     loadContent();
     loadStats();
-  }, [loadPosts, loadContent, loadStats]);
+    loadMessages();
+  }, [loadPosts, loadContent, loadStats, loadMessages]);
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -268,6 +275,23 @@ const AdminPage = () => {
     loadPosts();
   };
 
+  const markMessage = async (id, read) => {
+    await fetch(`/api/contact/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ read }),
+    });
+    loadMessages();
+  };
+
+  const deleteMessage = async (id) => {
+    if (!window.confirm("Delete this message permanently?")) return;
+    await fetch(`/api/contact/${id}`, { method: "DELETE" });
+    loadMessages();
+  };
+
+  const unread = messages.filter((m) => !m.read).length;
+
   const togglePublished = async (post) => {
     await fetch(`/api/posts/${post.slug}`, {
       method: "PUT",
@@ -306,7 +330,7 @@ const AdminPage = () => {
         </div>
 
         <div className="mt-6 flex gap-2 border-b border-white/10 pb-3">
-          {["posts", "content", "analytics"].map((t) => (
+          {["posts", "content", "analytics", "messages"].map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -315,6 +339,11 @@ const AdminPage = () => {
               }`}
             >
               {t}
+              {t === "messages" && unread > 0 && (
+                <span className={`ml-1.5 rounded-full px-2 py-0.5 text-xs font-bold ${tab === t ? "bg-black text-white" : "bg-white text-black"}`}>
+                  {unread}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -497,6 +526,63 @@ const AdminPage = () => {
                   </div>
                 </div>
               </>
+            )}
+          </div>
+        )}
+
+        {tab === "messages" && (
+          <div className="mt-6 flex flex-col gap-3">
+            {messages.map((m) => (
+              <div
+                key={m._id}
+                className={`rounded-2xl border p-4 transition-colors ${
+                  m.read
+                    ? "border-white/10 bg-black-100/60"
+                    : "border-white/25 bg-black-100"
+                }`}
+              >
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <p className="font-bold text-white">{m.name}</p>
+                  <a
+                    href={`mailto:${m.email}`}
+                    className="truncate font-mono text-xs text-white/50 hover:text-white"
+                  >
+                    {m.email}
+                  </a>
+                  <span className="ml-auto flex items-center gap-2 font-mono text-[11px] text-white/30">
+                    {!m.read && (
+                      <span className="rounded-full bg-white px-2 py-0.5 font-bold text-black">
+                        new
+                      </span>
+                    )}
+                    {m.createdAt
+                      ? new Date(m.createdAt).toLocaleString()
+                      : ""}
+                  </span>
+                </div>
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-white/80">
+                  {m.message}
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    onClick={() => markMessage(m._id, !m.read)}
+                    className="cursor-pointer rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-white/70 hover:text-white"
+                  >
+                    {m.read ? "Mark unread" : "Mark read"}
+                  </button>
+                  <button
+                    onClick={() => deleteMessage(m._id)}
+                    className="cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold text-red-300/80 hover:text-red-200"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+            {messages.length === 0 && (
+              <p className="py-10 text-center text-white-50">
+                No messages yet. New contact form submissions land here.
+              </p>
             )}
           </div>
         )}
