@@ -257,6 +257,13 @@ section {
     border-radius: 0.6rem;
   }
 
+  /* Vector logos show whole, photos fill the frame. */
+  .exp-img-grid img[src$=".svg"] {
+    object-fit: contain;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
   /* A lone or trailing thumbnail spans the full grid width. */
   .exp-img-grid img:only-child,
   .exp-img-grid img:last-child:nth-child(odd) {
