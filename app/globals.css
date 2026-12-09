@@ -257,8 +257,9 @@ section {
     border-radius: 0.6rem;
   }
 
-  /* A lone thumbnail spans the full grid width. */
-  .exp-img-grid img:only-child {
+  /* A lone or trailing thumbnail spans the full grid width. */
+  .exp-img-grid img:only-child,
+  .exp-img-grid img:last-child:nth-child(odd) {
     grid-column: span 2;
   }
 
