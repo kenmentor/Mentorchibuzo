@@ -65,7 +65,7 @@ const BlogList = ({ posts = [] }) => {
             {p.cover && (
               <img
                 src={p.cover}
-                alt=""
+                alt={p.title}
                 loading="lazy"
                 className="h-20 w-20 shrink-0 rounded-xl border border-white/10 object-cover transition-transform duration-300 group-hover:scale-[1.03] sm:h-28 sm:w-28"
               />

@@ -127,13 +127,13 @@ const Experience = ({ cards }) => {
                 <GlowCard card={card} index={i}>
                     {card.images?.length ? (
                       <div className="exp-img-grid">
-                        {card.images.map((src) => (
-                          <img key={src} src={src} alt="" loading="lazy" />
+                        {card.images.map((src, j) => (
+                          <img key={src} src={src} alt={`${card.title} (${j + 1})`} loading="lazy" />
                         ))}
                       </div>
                     ) : (
                       <div className="exp-card-img">
-                        <img src={card.imgPath} alt="exp-img" />
+                        <img src={card.imgPath} alt={card.title} loading="lazy" />
                       </div>
                     )}
                   </GlowCard>

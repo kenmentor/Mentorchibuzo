@@ -107,7 +107,7 @@ const AppShowcase = ({ items }) => {
             >
               <img
                 src={p.src}
-                alt=""
+                alt={p.title}
                 loading="lazy"
                 width={600}
                 height={p.h}

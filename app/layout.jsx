@@ -53,10 +53,10 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-portrait.jpg",
-        width: 800,
-        height: 1200,
-        alt: "Mentor Chibuzo",
+        url: "/images/stefie.png",
+        width: 1917,
+        height: 926,
+        alt: "Mentor Chibuzo: AI, realtime systems and frontend work",
       },
     ],
   },
@@ -64,7 +64,7 @@ export const metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: "AI products, realtime systems, and frontend experiences.",
-    images: ["/images/hero-portrait.jpg"],
+    images: ["/images/stefie.png"],
   },
 };
 
