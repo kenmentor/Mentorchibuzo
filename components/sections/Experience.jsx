@@ -124,8 +124,8 @@ const Experience = ({ cards }) => {
             {expCards.map((card, i) => (
               <div key={card.title} className="exp-card-wrapper">
                 <div className="xl:w-2/6">
-                  <GlowCard card={card} index={i}>
-                    <div>
+                <GlowCard card={card} index={i}>
+                    <div className="exp-card-img">
                       <img src={card.imgPath} alt="exp-img" />
                     </div>
                   </GlowCard>

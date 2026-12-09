@@ -230,6 +230,18 @@ section {
     opacity: 1;
   }
 
+  /* Experience card images: contain large screenshots without
+     upscaling small banners. */
+  .exp-card-img img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    margin-inline: auto;
+    border-radius: 0.75rem;
+  }
+
   /* Metallic silver selection ring: gradient border + soft glow.
      Apply to any rounded element; the ring follows its border-radius. */
   .silver-ring {
