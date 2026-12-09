@@ -257,6 +257,11 @@ section {
     border-radius: 0.6rem;
   }
 
+  /* A lone thumbnail spans the full grid width. */
+  .exp-img-grid img:only-child {
+    grid-column: span 2;
+  }
+
   /* Metallic silver selection ring: gradient border + soft glow.
      Apply to any rounded element; the ring follows its border-radius. */
   .silver-ring {
