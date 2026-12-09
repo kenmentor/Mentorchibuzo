@@ -140,7 +140,7 @@ const ItemCard = ({ item, onChange, onDelete, onMove, first, last }) => (
 
 const emptyFor = (section) => {
   const shapes = {
-    projects: { id: `piece-${Date.now()}`, src: "/images/project1.png", title: "New piece", detail: "", category: "Frontend", h: 480 },
+    projects: { id: `piece-${Date.now()}`, src: "/images/project1.png", title: "New piece", detail: "", category: "Fullstack", h: 480 },
     expCards: { title: "New role", date: "2026 - Present", review: "", imgPath: "/images/exp1.png", logoPath: "/images/logo1.png", responsibilities: [""] },
     testimonials: { name: "Name", mentions: "@handle", review: "", imgPath: "/images/client1.png" },
     socialImgs: { name: "link", imgPath: "/images/x.png", url: "https://" },

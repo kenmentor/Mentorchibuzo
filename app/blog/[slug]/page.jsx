@@ -23,7 +23,7 @@ export const generateMetadata = async ({ params }) => {
   const site = process.env.NEXT_PUBLIC_SITE_URL || "";
   const url = `/blog/${post.slug}`;
   return {
-    title: `${post.title}: Mentor Chibuzo`,
+    title: { absolute: `${post.title}: Mentor Chibuzo` },
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {

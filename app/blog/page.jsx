@@ -2,7 +2,7 @@ import BlogList from "../../components/blog/BlogList";
 import { getAllPosts } from "../../lib/posts";
 
 export const metadata = {
-  title: "Blog: Mentor Chibuzo",
+  title: { absolute: "Blog: Mentor Chibuzo" },
   description:
     "Notes on shipping AI, hardware, and frontend work, by Mentor Chibuzo.",
   alternates: { canonical: "/blog" },

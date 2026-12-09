@@ -1,6 +1,6 @@
 import PostEditor from "../PostEditor";
 
-export const metadata = { title: "New post: Mentor Chibuzo" };
+export const metadata = { title: { absolute: "New post: Mentor Chibuzo" } };
 
 const NewPostPage = () => (
   <main className="px-5 pb-24 pt-32 md:px-10 md:pt-40">
