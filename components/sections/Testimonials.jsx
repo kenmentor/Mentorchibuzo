@@ -33,9 +33,29 @@ const Testimonials = ({ items }) => {
                 ) : (
                   <p className="font-bold">{testimonial.name}</p>
                 )}
-                {testimonial.mentions && (
-                  <p className="text-white-50">{testimonial.mentions}</p>
-                )}
+                {testimonial.mentions ? (
+                  testimonial.url ? (
+                    <a
+                      href={testimonial.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white-50 hover:text-white hover:underline"
+                    >
+                      {testimonial.mentions}
+                    </a>
+                  ) : (
+                    <p className="text-white-50">{testimonial.mentions}</p>
+                  )
+                ) : testimonial.url ? (
+                  <a
+                    href={testimonial.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-white-50 hover:text-white hover:underline"
+                  >
+                    {testimonial.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </a>
+                ) : null}
               </div>
               </div>
             </GlowCard>
