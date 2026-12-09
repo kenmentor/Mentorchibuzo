@@ -26,36 +26,28 @@ const Testimonials = ({ items }) => {
                     href={testimonial.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold hover:underline"
+                    className="group/link flex flex-wrap items-center gap-x-2 gap-y-0.5"
                   >
-                    {testimonial.name}
+                    <span className="font-bold group-hover/link:underline">
+                      {testimonial.name}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-white-50 group-hover/link:text-white">
+                      {testimonial.mentions ||
+                        testimonial.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M7 17 17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </span>
                   </a>
                 ) : (
-                  <p className="font-bold">{testimonial.name}</p>
+                  <>
+                    <p className="font-bold">{testimonial.name}</p>
+                    {testimonial.mentions && (
+                      <p className="text-white-50">{testimonial.mentions}</p>
+                    )}
+                  </>
                 )}
-                {testimonial.mentions ? (
-                  testimonial.url ? (
-                    <a
-                      href={testimonial.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white-50 hover:text-white hover:underline"
-                    >
-                      {testimonial.mentions}
-                    </a>
-                  ) : (
-                    <p className="text-white-50">{testimonial.mentions}</p>
-                  )
-                ) : testimonial.url ? (
-                  <a
-                    href={testimonial.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-xs text-white-50 hover:text-white hover:underline"
-                  >
-                    {testimonial.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                  </a>
-                ) : null}
               </div>
               </div>
             </GlowCard>
